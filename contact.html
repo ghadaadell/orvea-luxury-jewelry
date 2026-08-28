@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Contact the fictional ORVÉA Maison and request a private appointment."
+    />
+    <meta name="theme-color" content="#060607" />
+    <title>Contact &amp; Appointments | MAISON ORVÉA</title>
+    <link
+      rel="icon"
+      href="/assets/images/logo/orvea-monogram.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script src="/js/contact.js" type="module"></script>
+  </head>
+  <body>
+    <jolary-header></jolary-header>
+    <main id="main-content">
+      <section class="page-hero page-hero--center">
+        <div class="container">
+          <p class="eyebrow">Client Care</p>
+          <h1>Speak with the Maison.</h1>
+          <p>
+            Our client team is available for collection guidance, private
+            appointments and jewelry care.
+          </p>
+        </div>
+      </section>
+      <section class="section container">
+        <div class="about-lead">
+          <h2>Begin a private conversation.</h2>
+          <form class="about-lead__copy" data-contact-form>
+            <div class="field">
+              <label for="contact-name">Name</label
+              ><input
+                id="contact-name"
+                type="text"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="contact-email">Email</label
+              ><input
+                id="contact-email"
+                type="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="contact-message">How may we assist?</label
+              ><textarea id="contact-message" required></textarea>
+            </div>
+            <button class="button" type="submit">Send request</button>
+            <p class="form-message" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <jolary-footer></jolary-footer>
+  </body>
+</html>

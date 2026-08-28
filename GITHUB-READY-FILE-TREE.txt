@@ -1,0 +1,116 @@
+ORVEA-GITHUB-READY/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── .gitignore
+├── ASSET_SOURCES.md
+├── GITHUB-CLEANUP-REPORT.md
+├── GITHUB-READY-FILE-TREE.txt
+├── README.md
+├── about.html
+├── admin/
+│   ├── customers.html
+│   ├── index.html
+│   ├── inventory.html
+│   ├── orders.html
+│   └── products.html
+├── assets/
+│   ├── fonts/
+│   │   ├── OFL-Bodoni-Moda.txt
+│   │   ├── OFL-Manrope.txt
+│   │   ├── bodoni-moda-400.ttf
+│   │   ├── manrope-400.ttf
+│   │   ├── manrope-500.ttf
+│   │   └── manrope-600.ttf
+│   ├── images/
+│   │   ├── collections/
+│   │   │   ├── categories/
+│   │   │   │   ├── bracelets-ai.webp
+│   │   │   │   ├── earrings-ai.webp
+│   │   │   │   ├── necklaces-ai.webp
+│   │   │   │   └── rings-ai.webp
+│   │   │   └── maison-collection-ai.webp
+│   │   ├── editorial/
+│   │   │   ├── campaign-poster-ai.webp
+│   │   │   └── orvea-atelier-craft-ai.webp
+│   │   ├── hero/
+│   │   │   └── jolary-eternite-hero.jpg
+│   │   ├── login/
+│   │   │   └── private-client-ai.webp
+│   │   ├── logo/
+│   │   │   └── orvea-monogram.svg
+│   │   ├── maison/
+│   │   │   └── maison-atelier-ai.webp
+│   │   ├── private-salon/
+│   │   │   ├── private-salon-appointment-ai.webp
+│   │   │   ├── private-salon-diamond-portrait.JPG
+│   │   │   ├── private-salon-emerald-portrait-01.JPG
+│   │   │   ├── private-salon-emerald-portrait-02.JPG
+│   │   │   └── private-salon-ruby-portrait.JPG
+│   │   └── products/
+│   │       ├── signatures/
+│   │       │   ├── eternite-ring-ai.webp
+│   │       │   ├── luna-pave-ai.webp
+│   │       │   └── maison-signet-ai.webp
+│   │       └── studio/
+│   │           ├── aurelia-drops-ai.webp
+│   │           ├── aurelia-necklace-ai.webp
+│   │           ├── celeste-earrings-ai.webp
+│   │           ├── celeste-ring-ai.webp
+│   │           ├── eclat-cuff-ai.webp
+│   │           ├── solitaire-pendant-ai.webp
+│   │           └── tennis-bracelet-ai.webp
+│   └── video/
+│       └── eternite-campaign.mp4
+├── cart.html
+├── checkout.html
+├── collections.html
+├── contact.html
+├── css/
+│   ├── admin.css
+│   ├── base.css
+│   ├── components.css
+│   ├── home.css
+│   ├── pages.css
+│   └── tokens.css
+├── data/
+│   └── products.js
+├── index.html
+├── js/
+│   ├── account.js
+│   ├── admin-dashboard.js
+│   ├── admin-inventory.js
+│   ├── admin-orders.js
+│   ├── admin-products.js
+│   ├── admin.js
+│   ├── app.js
+│   ├── cart.js
+│   ├── catalog-images.js
+│   ├── checkout.js
+│   ├── contact.js
+│   ├── csv.js
+│   ├── home.js
+│   ├── login.js
+│   ├── paths.js
+│   ├── product.js
+│   ├── search.js
+│   ├── shop.js
+│   ├── signature-mist.js
+│   └── wishlist.js
+├── login.html
+├── package-lock.json
+├── package.json
+├── policies.html
+├── product.html
+├── register.html
+├── reset-password.html
+├── scripts/
+│   ├── verify-build.mjs
+│   └── verify-source.mjs
+├── search.html
+├── shop.html
+├── vite.config.js
+└── wishlist.html
+
+90 files. Upload this folder’s CONTENTS to the GitHub repository root.
+Hidden .github/ and .gitignore are required. node_modules/ and dist/ are not included.

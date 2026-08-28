@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ORVÉA inventory overview." />
+    <title>Inventory | MAISON ORVÉA Admin</title>
+    <link
+      rel="icon"
+      href="/assets/images/logo/orvea-monogram.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <script src="/js/admin-inventory.js" type="module"></script>
+  </head>
+  <body class="admin-body">
+    <div class="admin-layout">
+      <admin-sidebar></admin-sidebar>
+      <div class="admin-main">
+        <admin-topbar></admin-topbar>
+        <main class="admin-content">
+          <div class="admin-page-heading">
+            <div>
+              <p class="eyebrow">Stock Control</p>
+              <h1>Inventory Overview</h1>
+            </div>
+            <button
+              class="button button--secondary"
+              type="button"
+              data-stock-order
+            >
+              Create stock order
+            </button>
+          </div>
+          <p class="admin-action-message" data-stock-message role="status"></p>
+          <div class="metric-grid">
+            <article class="metric-card">
+              <p class="metric-card__label">Available units</p>
+              <p class="metric-card__value">84</p>
+              <p class="metric-card__delta">Across 10 SKUs</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-card__label">Low stock SKUs</p>
+              <p class="metric-card__value">2</p>
+              <p class="metric-card__alert">Action required</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-card__label">Out of stock SKUs</p>
+              <p class="metric-card__value">1</p>
+              <p class="metric-card__alert">Replenishment queued</p>
+            </article>
+          </div>
+          <section class="admin-panel admin-panel--spaced">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product</th>
+                  <th>Collection</th>
+                  <th>Available</th>
+                  <th>Reorder point</th>
+                  <th>Health</th>
+                </tr>
+              </thead>
+              <tbody data-inventory-table></tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

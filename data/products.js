@@ -1,0 +1,215 @@
+import aureliaDropEarringsImage from "/assets/images/products/studio/aurelia-drops-ai.webp";
+import aureliaNecklaceImage from "/assets/images/products/studio/aurelia-necklace-ai.webp";
+import celesteEarringsImage from "/assets/images/products/studio/celeste-earrings-ai.webp";
+import celesteRingImage from "/assets/images/products/studio/celeste-ring-ai.webp";
+import eclatCuffImage from "/assets/images/products/studio/eclat-cuff-ai.webp";
+import eterniteRingImage from "/assets/images/products/signatures/eternite-ring-ai.webp";
+import lunaPaveImage from "/assets/images/products/signatures/luna-pave-ai.webp";
+import maisonSignetImage from "/assets/images/products/signatures/maison-signet-ai.webp";
+import tennisBraceletImage from "/assets/images/products/studio/tennis-bracelet-ai.webp";
+import solitairePendantImage from "/assets/images/products/studio/solitaire-pendant-ai.webp";
+
+export const PRODUCTS = [
+  {
+    id: "eternite-ring",
+    name: "Éternité Diamond Ring",
+    collection: "Éternité",
+    category: "Rings",
+    material: "18k Yellow Gold",
+    gemstone: "Round brilliant diamond",
+    description:
+      "A fine gold band articulated by bezel-set diamonds, composed as a continuous rhythm of light around the hand.",
+    price: 5900,
+    stock: 7,
+    sku: "ORV-ET-R01",
+    status: "Active",
+    featured: true,
+    releaseOrder: 4,
+    image: eterniteRingImage,
+    alt: "Éternité gold band with round bezel-set diamonds on a dark studio surface",
+  },
+  {
+    id: "luna-pave",
+    name: "Luna Pavé Ring",
+    collection: "Celeste",
+    category: "Rings",
+    material: "18k Yellow Gold",
+    gemstone: "Pavé diamonds",
+    description:
+      "A slender crescent of pavé diamonds balanced against polished gold for a precise, effortless line.",
+    price: 2400,
+    stock: 12,
+    sku: "ORV-CE-R04",
+    status: "Active",
+    featured: true,
+    releaseOrder: 3,
+    image: lunaPaveImage,
+    alt: "Luna slender gold ring with a curved line of pavé diamonds on a dark studio surface",
+  },
+  {
+    id: "maison-signet",
+    name: "Maison Signet",
+    collection: "Maison No. 01",
+    category: "Rings",
+    material: "18k Yellow Gold",
+    gemstone: "White diamond",
+    description:
+      "An architectural signet reduced to its essential planes and punctuated by a single measured diamond.",
+    price: 1850,
+    stock: 4,
+    sku: "ORV-M1-R02",
+    status: "Low stock",
+    featured: true,
+    releaseOrder: 2,
+    image: maisonSignetImage,
+    alt: "Maison architectural gold signet with one flush-set diamond on a dark studio surface",
+  },
+  {
+    id: "celeste-ring",
+    name: "Celeste Diamond Band",
+    collection: "Celeste",
+    category: "Rings",
+    material: "18k Yellow Gold",
+    gemstone: "Baguette diamonds",
+    description:
+      "Baguette diamonds trace a disciplined gold band, catching light with a graphic, architectural clarity.",
+    price: 3750,
+    stock: 9,
+    sku: "ORV-CE-R08",
+    status: "Active",
+    featured: false,
+    newArrival: true,
+    releaseOrder: 7,
+    image: celesteRingImage,
+    alt: "Celeste gold band with a continuous line of baguette diamonds on a dark studio surface",
+  },
+  {
+    id: "aurelia-necklace",
+    name: "Aurelia Necklace",
+    collection: "Éternité",
+    category: "Necklaces",
+    material: "18k Yellow Gold",
+    gemstone: "Hand-polished gold linkwork",
+    description:
+      "A restrained gold line with softened links, designed to rest close to the body and move with quiet fluidity.",
+    price: 3200,
+    stock: 8,
+    sku: "ORV-ET-N03",
+    status: "Active",
+    featured: true,
+    releaseOrder: 5,
+    image: aureliaNecklaceImage,
+    alt: "Aurelia softly rounded gold-link necklace arranged as a complete oval on dark stone",
+  },
+  {
+    id: "solitaire-pendant",
+    name: "Solitaire Pendant",
+    collection: "Éternité",
+    category: "Necklaces",
+    material: "18k Yellow Gold",
+    gemstone: "0.35ct diamond",
+    description:
+      "A single diamond held with minimal interruption on a fine gold chain, calibrated for lightness and balance.",
+    price: 4900,
+    stock: 5,
+    sku: "ORV-ET-N07",
+    status: "Active",
+    featured: true,
+    newArrival: true,
+    releaseOrder: 8,
+    image: solitairePendantImage,
+    alt: "Fine gold necklace with a single round diamond pendant on a dark studio surface",
+  },
+  {
+    id: "tennis-bracelet",
+    name: "No. 08 Tennis Bracelet",
+    collection: "Maison No. 01",
+    category: "Bracelets",
+    material: "18k Yellow Gold",
+    gemstone: "Graduated diamond line",
+    description:
+      "A supple sequence of diamonds and gold links engineered to follow the wrist with uninterrupted brilliance.",
+    price: 7200,
+    stock: 3,
+    sku: "ORV-M1-B08",
+    status: "Low stock",
+    featured: true,
+    releaseOrder: 1,
+    image: tennisBraceletImage,
+    alt: "No. 08 gold tennis bracelet with graduated round diamonds in a closed oval on dark stone",
+  },
+  {
+    id: "celeste-earrings",
+    name: "Celeste Earrings",
+    collection: "Celeste",
+    category: "Earrings",
+    material: "Platinum",
+    gemstone: "Diamond",
+    description:
+      "Platinum and diamond forms arranged in measured symmetry, with a cool luminosity designed for evening light.",
+    price: 2850,
+    stock: 0,
+    sku: "ORV-CE-E02",
+    status: "Out of stock",
+    featured: true,
+    releaseOrder: 6,
+    image: celesteEarringsImage,
+    alt: "Paired Celeste platinum drop earrings with rectangular and oval white diamonds on dark stone",
+  },
+  {
+    id: "eclat-cuff",
+    name: "Éclat Mesh Bracelet",
+    collection: "Maison No. 01",
+    category: "Bracelets",
+    material: "18k Yellow Gold",
+    gemstone: "Woven gold mesh",
+    description:
+      "Fine strands of gold are woven into a fluid mesh bracelet and resolved with a sculptural circular clasp.",
+    price: 4450,
+    stock: 6,
+    sku: "ORV-M1-B05",
+    status: "Active",
+    featured: false,
+    newArrival: true,
+    releaseOrder: 10,
+    image: eclatCuffImage,
+    alt: "Éclat woven gold mesh bracelet with a circular clasp arranged on dark stone",
+  },
+  {
+    id: "aurelia-drops",
+    name: "Aurelia Ribbed Hoops",
+    collection: "Éternité",
+    category: "Earrings",
+    material: "18k Yellow Gold",
+    gemstone: "Sculpted ribbed gold",
+    description:
+      "Compact gold hoops shaped in a graduated ribbed profile, polished to move from shadow to high reflection.",
+    price: 3300,
+    stock: 11,
+    sku: "ORV-ET-E06",
+    status: "Active",
+    featured: false,
+    newArrival: true,
+    releaseOrder: 9,
+    image: aureliaDropEarringsImage,
+    alt: "Paired Aurelia ribbed gold hoop earrings on a dark studio surface",
+  },
+];
+
+export const COLLECTIONS = [
+  {
+    name: "Éternité",
+    description:
+      "Continuous lines and precise settings shaped around the idea of permanence.",
+  },
+  {
+    name: "Celeste",
+    description:
+      "Light held in disciplined geometry, from fine pavé to measured diamond bands.",
+  },
+  {
+    name: "Maison No. 01",
+    description:
+      "Architectural gold signatures drawn from the first ORVÉA atelier studies.",
+  },
+];

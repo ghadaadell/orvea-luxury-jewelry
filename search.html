@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Search ORVÉA jewelry and collections." />
+    <meta name="theme-color" content="#060607" />
+    <title>Search | MAISON ORVÉA</title>
+    <link
+      rel="icon"
+      href="/assets/images/logo/orvea-monogram.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script src="/js/search.js" type="module"></script>
+  </head>
+  <body>
+    <jolary-header></jolary-header>
+    <main id="main-content">
+      <section class="search-shell">
+        <p class="eyebrow">Search ORVÉA</p>
+        <h1>What are you seeking?</h1>
+        <form class="search-form" role="search" data-search-form>
+          <label class="sr-only" for="site-search">Search products</label
+          ><input
+            class="search-input"
+            id="site-search"
+            name="q"
+            type="search"
+            placeholder="Ring, collection, material…"
+            autocomplete="off"
+          /><button class="button" type="submit">Search</button>
+        </form>
+        <p data-search-summary aria-live="polite">
+          Explore our signatures, collections and services.
+        </p>
+      </section>
+      <section class="section container">
+        <div class="product-grid" data-search-results></div>
+      </section>
+    </main>
+    <jolary-footer></jolary-footer>
+  </body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Manage ORVÉA products." />
+    <title>Products | MAISON ORVÉA Admin</title>
+    <link
+      rel="icon"
+      href="/assets/images/logo/orvea-monogram.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <script src="/js/admin-products.js" type="module"></script>
+  </head>
+  <body class="admin-body">
+    <div class="admin-layout">
+      <admin-sidebar></admin-sidebar>
+      <div class="admin-main">
+        <admin-topbar></admin-topbar>
+        <main class="admin-content">
+          <div class="admin-page-heading">
+            <div>
+              <p class="eyebrow">Catalog</p>
+              <h1>Product Management</h1>
+            </div>
+            <button class="button" type="button" data-add-product>
+              Add Product
+            </button>
+          </div>
+          <div class="admin-toolbar">
+            <label class="sr-only" for="product-search">Search products</label
+            ><input
+              id="product-search"
+              type="search"
+              placeholder="Search name, SKU or collection"
+              data-product-search
+            /><select data-product-status aria-label="Filter by status">
+              <option value="">All statuses</option>
+              <option>Active</option>
+              <option>Low stock</option>
+              <option>Out of stock</option>
+              <option>Archived</option>
+            </select>
+          </div>
+          <section class="admin-panel">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>SKU</th>
+                  <th>Name</th>
+                  <th>Collection</th>
+                  <th>Material</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody data-products-table></tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+    <dialog class="admin-dialog" data-product-dialog>
+      <form method="dialog" data-product-form>
+        <div class="dialog-header">
+          <h2 data-dialog-title>Add Product</h2>
+          <button
+            class="table-action"
+            type="submit"
+            value="cancel"
+            formnovalidate
+            aria-label="Close product editor"
+          >
+            Close
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div class="form-grid">
+            <input type="hidden" name="id" />
+            <div class="field">
+              <label for="product-name">Product name</label
+              ><input id="product-name" type="text" name="name" required />
+            </div>
+            <div class="field">
+              <label for="product-sku">SKU</label
+              ><input id="product-sku" type="text" name="sku" required />
+            </div>
+            <div class="field field--wide">
+              <label for="product-description">Description</label
+              ><textarea id="product-description" name="description"></textarea>
+            </div>
+            <div class="field">
+              <label for="product-price">Price (USD)</label
+              ><input
+                id="product-price"
+                name="price"
+                type="number"
+                min="0"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="product-stock">Stock</label
+              ><input
+                id="product-stock"
+                name="stock"
+                type="number"
+                min="0"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="product-collection">Collection</label
+              ><select id="product-collection" name="collection">
+                <option>Éternité</option>
+                <option>Celeste</option>
+                <option>Maison No. 01</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="product-category">Category</label
+              ><select id="product-category" name="category">
+                <option>Rings</option>
+                <option>Necklaces</option>
+                <option>Bracelets</option>
+                <option>Earrings</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="product-material">Material</label
+              ><input
+                id="product-material"
+                type="text"
+                name="material"
+                value="18k Yellow Gold"
+              />
+            </div>
+            <div class="field">
+              <label for="product-gemstone">Gemstone</label
+              ><input id="product-gemstone" type="text" name="gemstone" />
+            </div>
+            <label class="checkbox-label field--wide"
+              ><input type="checkbox" name="featured" /> Featured product</label
+            >
+            <div class="field field--wide">
+              <label for="product-image">Image path</label
+              ><input
+                id="product-image"
+                type="text"
+                name="image"
+                value="/assets/images/products/signatures/eternite-ring-ai.webp"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button
+            class="button button--secondary"
+            type="submit"
+            value="cancel"
+            formnovalidate
+          >
+            Cancel</button
+          ><button
+            type="submit"
+            class="button"
+            value="default"
+            data-save-product
+          >
+            Save Product
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

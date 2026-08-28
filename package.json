@@ -1,0 +1,19 @@
+{
+  "name": "orvea-luxury-jewelry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test scripts/verify-source.mjs",
+    "verify:build": "node scripts/verify-build.mjs"
+  },
+  "devDependencies": {
+    "vite": "8.0.16"
+  }
+}

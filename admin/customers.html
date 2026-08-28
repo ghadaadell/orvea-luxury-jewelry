@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ORVÉA customer overview." />
+    <title>Customers | MAISON ORVÉA Admin</title>
+    <link
+      rel="icon"
+      href="/assets/images/logo/orvea-monogram.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <script src="/js/admin.js" type="module"></script>
+  </head>
+  <body class="admin-body">
+    <div class="admin-layout">
+      <admin-sidebar></admin-sidebar>
+      <div class="admin-main">
+        <admin-topbar></admin-topbar>
+        <main class="admin-content">
+          <div class="admin-page-heading">
+            <div>
+              <p class="eyebrow">Private Clients</p>
+              <h1>Customers</h1>
+            </div>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card">
+              <p class="metric-card__label">Total clients</p>
+              <p class="metric-card__value">1,842</p>
+              <p class="metric-card__delta">+106 this month</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-card__label">Returning clients</p>
+              <p class="metric-card__value">38%</p>
+              <p class="metric-card__delta">+2.1 pts</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-card__label">Private appointments</p>
+              <p class="metric-card__value">42</p>
+              <p class="metric-card__delta">Next 30 days</p>
+            </article>
+          </div>
+          <section class="admin-panel admin-panel--spaced">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Client</th>
+                  <th>Email</th>
+                  <th>Orders</th>
+                  <th>Lifetime value</th>
+                  <th>Last order</th>
+                  <th>Segment</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Nour Hassan</td>
+                  <td>nour@example.com</td>
+                  <td>6</td>
+                  <td>$24,900</td>
+                  <td>24 Aug 2026</td>
+                  <td>
+                    <span class="status status--success">Private client</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Mariam El-Sayed</td>
+                  <td>mariam@example.com</td>
+                  <td>3</td>
+                  <td>$12,450</td>
+                  <td>24 Aug 2026</td>
+                  <td><span class="status">Returning</span></td>
+                </tr>
+                <tr>
+                  <td>Yasmine Adel</td>
+                  <td>yasmine@example.com</td>
+                  <td>2</td>
+                  <td>$9,450</td>
+                  <td>23 Aug 2026</td>
+                  <td><span class="status">Returning</span></td>
+                </tr>
+                <tr>
+                  <td>Laila Omar</td>
+                  <td>laila@example.com</td>
+                  <td>1</td>
+                  <td>$2,400</td>
+                  <td>23 Aug 2026</td>
+                  <td><span class="status status--warning">New</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

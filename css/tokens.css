@@ -1,0 +1,151 @@
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("/assets/fonts/bodoni-moda-400.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("/assets/fonts/manrope-400.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("/assets/fonts/manrope-500.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("/assets/fonts/manrope-600.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Storefront palette; ivory surfaces are opt-in editorial sections. */
+  --orvea-black: #000000;
+  --orvea-ink: #060607;
+  --orvea-carbon: #0c0b0d;
+  --orvea-soft-black: #131115;
+  --orvea-purple: #53085a;
+  --orvea-plum: #35103b;
+  --orvea-light: #f4f0e9;
+  --orvea-soft-light: #ddd7d0;
+  --orvea-muted-light: #afa8a4;
+  --orvea-gold: #c1a163;
+  --orvea-muted-gold: #9c814e;
+  --editorial-ivory: #f5f1eb;
+  --editorial-ink: #211d24;
+  --editorial-secondary: #5d5460;
+  --editorial-muted: #675f6a;
+  --editorial-gold: #806237;
+  --surface-canvas: var(--orvea-black);
+  --surface-raised: var(--orvea-black);
+  --surface-elevated: var(--orvea-carbon);
+  --surface-deep: var(--orvea-black);
+  --text-primary: var(--orvea-light);
+  --text-secondary: var(--orvea-soft-light);
+  --text-muted: var(--orvea-muted-light);
+  --text-dark: var(--orvea-ink);
+  --accent-primary: var(--orvea-gold);
+  --line-subtle: rgba(244, 240, 233, 0.14);
+  --line-strong: rgba(244, 240, 233, 0.24);
+  --line-control: rgba(244, 240, 233, 0.48);
+  --customer-border: 1px solid var(--line-subtle);
+  --control-border: 1px solid var(--line-control);
+  --action-fill: var(--orvea-light);
+  --action-text: var(--orvea-ink);
+  --action-hover: var(--orvea-soft-light);
+  --focus-ring: var(--orvea-light);
+  --feedback-error: #e3a39c;
+  --feedback-success: #b8cbb9;
+  --overlay-ink-rgb: 0, 0, 0;
+  --customer-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.28);
+
+  /* The console is deliberately light, not a second storefront palette. */
+  --admin-canvas: #f4f2ee;
+  --admin-paper: #ffffff;
+  --admin-raised: #fcfaf6;
+  --admin-ink: var(--orvea-ink);
+  --admin-muted: #5e5a56;
+  --admin-line: #e2ded8;
+  --admin-control: #817b75;
+  --admin-success: #435b45;
+  --admin-error: #8f342d;
+  --admin-warning: #6a4f22;
+  --admin-status-neutral: #e4e0da;
+  --admin-status-success: #dce7dc;
+  --admin-status-warning: #eee1c9;
+  --admin-status-error: #ead7d4;
+  /* Compatibility names all resolve to the approved system; no independent palette. */
+  --color-ink: var(--orvea-ink);
+  --color-charcoal: var(--orvea-soft-black);
+  --color-ivory: var(--orvea-light);
+  --color-porcelain: var(--admin-raised);
+  --color-antique-gold: var(--orvea-muted-gold);
+  --color-stone: var(--admin-status-neutral);
+  --color-white: var(--admin-paper);
+  --color-error: var(--admin-error);
+  --color-success: var(--admin-success);
+  --font-display: "Bodoni Moda", Didot, "Times New Roman", serif;
+  --font-ui: Manrope, Inter, Helvetica, Arial, sans-serif;
+  --display-xxl: clamp(5.5rem, 9vw, 7.75rem);
+  --display-xl: clamp(4.5rem, 9vw, 6.5rem);
+  --display: clamp(3.25rem, 6vw, 4.5rem);
+  --h1: clamp(2.75rem, 5vw, 4rem);
+  --h2: clamp(2.125rem, 4vw, 3rem);
+  --h3: clamp(1.625rem, 2.6vw, 2.125rem);
+  --body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --container: 85rem;
+  --gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+  --shadow-soft: 0 1.5rem 4rem rgba(17, 16, 14, 0.08);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 360ms;
+  --duration-slow: 600ms;
+  --header-height: 5.5rem;
+  --hero-gap-eyebrow-title: clamp(1.35rem, 2vw, 2rem);
+  --hero-gap-title-copy: clamp(0.9rem, 1.4vw, 1.3rem);
+  --hero-gap-copy-actions: clamp(2.25rem, 3.2vw, 3.25rem);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  color: var(--text-primary);
+}
+
+/* Opt-in only: Find your form and Services, considered. The rest stays black. */
+[data-theme="ivory"] {
+  color-scheme: light;
+  --surface-canvas: var(--editorial-ivory);
+  --text-primary: var(--editorial-ink);
+  --text-secondary: var(--editorial-secondary);
+  --text-muted: var(--editorial-muted);
+  --accent-primary: var(--editorial-gold);
+  --line-subtle: rgba(33, 29, 36, 0.16);
+  --line-strong: rgba(33, 29, 36, 0.3);
+  --line-control: rgba(33, 29, 36, 0.52);
+  --focus-ring: var(--editorial-ink);
+  /* Resolve borders here so they do not inherit the root's off-white value. */
+  --customer-border: 1px solid var(--line-subtle);
+  --control-border: 1px solid var(--line-control);
+  color: var(--text-primary);
+}
+
+@media (max-width: 960px) {
+  :root {
+    --header-height: 4.75rem;
+  }
+}

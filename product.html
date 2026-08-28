@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover the Éternité Diamond Ring, composed in 18k gold by MAISON ORVÉA."
+    />
+    <meta name="theme-color" content="#060607" />
+    <title>Éternité Diamond Ring | MAISON ORVÉA</title>
+    <link
+      rel="icon"
+      href="/assets/images/logo/orvea-monogram.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script src="/js/product.js" type="module"></script>
+  </head>
+  <body>
+    <jolary-header></jolary-header>
+    <main id="main-content">
+      <div class="container">
+        <nav class="breadcrumb breadcrumb--spaced" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a><a href="./shop.html">Jewelry</a
+          ><span data-product-breadcrumb>Product</span>
+        </nav>
+        <section class="product-detail" data-product-detail></section>
+        <section
+          class="section product-recommendations"
+          aria-labelledby="recommendations-title"
+        >
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Selected For You</p>
+              <h2 id="recommendations-title">You May Also Like</h2>
+            </div>
+            <a class="text-link" href="./shop.html">View all</a>
+          </div>
+          <div class="product-grid" data-recommendations></div>
+        </section>
+      </div>
+    </main>
+    <div
+      class="lightbox"
+      data-lightbox
+      role="dialog"
+      aria-modal="true"
+      aria-label="Expanded product image"
+      aria-hidden="true"
+      inert
+    >
+      <button type="button" data-lightbox-close aria-label="Close image view">
+        Close</button
+      ><img
+        src="/assets/images/products/signatures/eternite-ring-ai.webp"
+        alt=""
+      />
+    </div>
+    <jolary-footer></jolary-footer>
+  </body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore ORVÉA rings, necklaces, bracelets and earrings across the Éternité, Celeste and Maison No. 01 collections."
+    />
+    <meta name="theme-color" content="#060607" />
+    <title>Fine Jewelry | MAISON ORVÉA</title>
+    <link
+      rel="icon"
+      href="/assets/images/logo/orvea-monogram.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script src="/js/shop.js" type="module"></script>
+  </head>
+  <body>
+    <jolary-header></jolary-header>
+    <main id="main-content">
+      <section class="page-hero page-hero--center">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="./index.html">Home</a><span data-shop-crumb>Jewelry</span>
+          </nav>
+          <p class="eyebrow" data-shop-eyebrow>Fine Jewelry</p>
+          <h1 data-shop-title>Objects of Permanence</h1>
+          <p data-shop-copy>
+            Fine jewelry defined by disciplined line, balanced light and
+            materials selected to endure.
+          </p>
+        </div>
+      </section>
+      <nav class="collection-tabs" aria-label="Jewelry categories">
+        <a href="./shop.html">All jewelry</a
+        ><a href="./shop.html?category=Rings">Rings</a
+        ><a href="./shop.html?category=Necklaces">Necklaces</a
+        ><a href="./shop.html?category=Bracelets">Bracelets</a
+        ><a href="./shop.html?category=Earrings">Earrings</a>
+      </nav>
+      <div class="container shop-toolbar">
+        <div class="shop-toolbar__left">
+          <button
+            class="filter-button"
+            type="button"
+            aria-controls="shop-filters"
+            aria-expanded="false"
+            data-filter-toggle
+          >
+            Filters
+          </button>
+          <p><span data-product-count>0</span> pieces</p>
+        </div>
+        <div class="shop-toolbar__right">
+          <label for="sort">Sort by</label
+          ><select class="sort-select" id="sort" data-sort>
+            <option value="featured">Featured</option>
+            <option value="newest">Newest</option>
+            <option value="price-low">Price Low–High</option>
+            <option value="price-high">Price High–Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="container shop-layout">
+        <aside
+          class="filters"
+          id="shop-filters"
+          data-filters
+          aria-label="Product filters"
+          aria-hidden="false"
+        >
+          <div class="filters__header">
+            <h2>Filters</h2>
+            <button
+              class="filters__close"
+              type="button"
+              data-filter-close
+              aria-label="Close filters"
+            >
+              Close
+            </button>
+          </div>
+          <div class="filter-group">
+            <h2>Category</h2>
+            <label
+              ><input type="checkbox" value="Rings" data-filter="category" />
+              Rings</label
+            ><label
+              ><input
+                type="checkbox"
+                value="Necklaces"
+                data-filter="category"
+              />
+              Necklaces</label
+            ><label
+              ><input
+                type="checkbox"
+                value="Bracelets"
+                data-filter="category"
+              />
+              Bracelets</label
+            ><label
+              ><input type="checkbox" value="Earrings" data-filter="category" />
+              Earrings</label
+            >
+          </div>
+          <div class="filter-group">
+            <h2>Material</h2>
+            <label
+              ><input
+                type="checkbox"
+                value="18k Yellow Gold"
+                data-filter="material"
+              />
+              Yellow gold</label
+            ><label
+              ><input type="checkbox" value="Platinum" data-filter="material" />
+              Platinum</label
+            >
+          </div>
+          <div class="filter-group">
+            <h2>Collection</h2>
+            <label
+              ><input
+                type="checkbox"
+                value="Éternité"
+                data-filter="collection"
+              />
+              Éternité</label
+            ><label
+              ><input
+                type="checkbox"
+                value="Celeste"
+                data-filter="collection"
+              />
+              Celeste</label
+            ><label
+              ><input
+                type="checkbox"
+                value="Maison No. 01"
+                data-filter="collection"
+              />
+              Maison No. 01</label
+            >
+          </div>
+          <div class="filter-group">
+            <h2>Availability</h2>
+            <label
+              ><input
+                type="checkbox"
+                value="available"
+                data-filter="availability"
+              />
+              Available now</label
+            >
+          </div>
+          <button class="text-link" type="button" data-clear-filters>
+            Clear filters
+          </button>
+        </aside>
+        <button
+          class="filters-scrim"
+          type="button"
+          aria-label="Close filters"
+          data-filter-close
+        ></button>
+        <section
+          class="product-grid"
+          data-product-grid
+          aria-live="polite"
+          aria-label="Jewelry products"
+        ></section>
+      </div>
+    </main>
+    <jolary-footer></jolary-footer>
+  </body>
+</html>

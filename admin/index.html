@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ORVÉA administration dashboard." />
+    <title>Dashboard | MAISON ORVÉA Admin</title>
+    <link
+      rel="icon"
+      href="/assets/images/logo/orvea-monogram.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <script src="/js/admin-dashboard.js" type="module"></script>
+  </head>
+  <body class="admin-body">
+    <div class="admin-layout">
+      <admin-sidebar></admin-sidebar>
+      <div class="admin-main">
+        <admin-topbar></admin-topbar>
+        <main class="admin-content">
+          <div class="admin-page-heading">
+            <div>
+              <p class="eyebrow">Monday, 24 August</p>
+              <h1>Maison Overview</h1>
+            </div>
+            <a class="button" href="./products.html">Add product</a>
+          </div>
+          <section
+            class="metric-grid metric-grid--overview"
+            aria-label="Business metrics"
+          >
+            <article class="metric-card">
+              <p class="metric-card__label">Revenue</p>
+              <p class="metric-card__value">$184,620</p>
+              <p class="metric-card__delta">+12.8% vs last month</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-card__label">Orders</p>
+              <p class="metric-card__value">286</p>
+              <p class="metric-card__delta">+8.4%</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-card__label">Average Order Value</p>
+              <p class="metric-card__value">$3,462</p>
+              <p class="metric-card__delta">+3.2%</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-card__label">Customers</p>
+              <p class="metric-card__value">1,842</p>
+              <p class="metric-card__delta">+6.1%</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-card__label">Conversion</p>
+              <p class="metric-card__value">2.84%</p>
+              <p class="metric-card__delta">+0.4 pts</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-card__label">Low Stock</p>
+              <p class="metric-card__value">7</p>
+              <p class="metric-card__alert">Needs attention</p>
+            </article>
+          </section>
+          <div class="admin-grid">
+            <section class="admin-panel">
+              <div class="admin-panel__header">
+                <h2>Revenue · Last 7 days</h2>
+                <span>$42,960</span>
+              </div>
+              <div
+                class="revenue-chart"
+                role="img"
+                aria-label="Revenue rose from Monday through Sunday"
+              >
+                <div
+                  class="chart-bar chart-bar--38"
+                  data-label="Mon"
+                  data-value="$4.1k"
+                ></div>
+                <div
+                  class="chart-bar chart-bar--54"
+                  data-label="Tue"
+                  data-value="$5.3k"
+                ></div>
+                <div
+                  class="chart-bar chart-bar--47"
+                  data-label="Wed"
+                  data-value="$4.8k"
+                ></div>
+                <div
+                  class="chart-bar chart-bar--72"
+                  data-label="Thu"
+                  data-value="$6.4k"
+                ></div>
+                <div
+                  class="chart-bar chart-bar--61"
+                  data-label="Fri"
+                  data-value="$5.8k"
+                ></div>
+                <div
+                  class="chart-bar chart-bar--88"
+                  data-label="Sat"
+                  data-value="$8.7k"
+                ></div>
+                <div
+                  class="chart-bar chart-bar--79"
+                  data-label="Sun"
+                  data-value="$7.9k"
+                ></div>
+              </div>
+            </section>
+            <section class="admin-panel">
+              <div class="admin-panel__header">
+                <h2>Inventory Health</h2>
+                <a href="./inventory.html">View all</a>
+              </div>
+              <div class="inventory-list">
+                <div class="inventory-item">
+                  <span>Available</span><strong>84</strong>
+                  <div class="inventory-meter">
+                    <span class="inventory-meter--84"></span>
+                  </div>
+                </div>
+                <div class="inventory-item">
+                  <span>Low stock</span><strong>7</strong>
+                  <div class="inventory-meter">
+                    <span class="inventory-meter--22"></span>
+                  </div>
+                </div>
+                <div class="inventory-item">
+                  <span>Out of stock</span><strong>3</strong>
+                  <div class="inventory-meter">
+                    <span
+                      class="inventory-meter--10 inventory-meter--error"
+                    ></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <section class="admin-panel admin-panel--spaced">
+            <div class="admin-panel__header">
+              <h2>Recent Orders</h2>
+              <a href="./orders.html">All orders</a>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody data-recent-orders></tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
