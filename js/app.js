@@ -1,5 +1,10 @@
 import { sitePath, currentSitePath } from "./paths.js";
 import { PRODUCTS } from "/data/products.js";
+import {
+  productQuantityInCart,
+  reconcileCartStock,
+  stockLimit,
+} from "./cart-stock.js";
 
 const STORAGE = {
   cart: "jolary-cart",
@@ -114,12 +119,22 @@ export function readState(key) {
     const value = JSON.parse(localStorage.getItem(STORAGE[key]) || "[]");
     if (!Array.isArray(value)) return [];
     if (key !== "cart" && key !== "wishlist") return value;
-    return value.map((item) => {
+    const synced = value.map((item) => {
       const current = CATALOG.get(item.id);
       return current
         ? { ...item, ...current, quantity: item.quantity, size: item.size }
         : item;
     });
+    if (key !== "cart") return synced;
+    const reconciled = reconcileCartStock(synced);
+    const quantitiesChanged =
+      reconciled.length !== value.length ||
+      reconciled.some(
+        (item, index) => item.quantity !== Number(value[index]?.quantity),
+      );
+    if (quantitiesChanged)
+      localStorage.setItem(STORAGE.cart, JSON.stringify(reconciled));
+    return reconciled;
   } catch {
     return [];
   }
@@ -145,20 +160,26 @@ export function addToCart(product, quantity = 1, size = "") {
   const match = cart.find(
     (item) => item.id === product.id && item.size === size,
   );
-  const stock = Number.isFinite(Number(product.stock))
-    ? Number(product.stock)
-    : Infinity;
-  if (match) {
-    if (match.quantity >= stock) {
-      showToast(
-        `The available quantity of ${product.name} is already in your bag.`,
-      );
-      return;
-    }
-    match.quantity = Math.min(match.quantity + quantity, stock);
-  } else cart.push({ ...product, quantity: Math.min(quantity, stock), size });
+  const stock = stockLimit(product);
+  const inCart = productQuantityInCart(cart, product);
+  const requested = Math.max(0, Math.floor(Number(quantity) || 0));
+  const available = stock === Infinity ? requested : Math.max(0, stock - inCart);
+  const accepted = Math.min(requested, available);
+  if (!accepted) {
+    showToast(
+      `All ${stock} available ${product.name} ${stock === 1 ? "piece is" : "pieces are"} already in your bag.`,
+    );
+    return false;
+  }
+  if (match) match.quantity += accepted;
+  else cart.push({ ...product, quantity: accepted, size });
   writeState("cart", cart);
-  showToast(`${product.name} was added to your bag.`);
+  showToast(
+    accepted < requested
+      ? `${accepted} available ${product.name} ${accepted === 1 ? "piece was" : "pieces were"} added to your bag.`
+      : `${product.name} was added to your bag.`,
+  );
+  return true;
 }
 
 export function toggleWishlist(product) {

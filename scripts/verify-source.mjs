@@ -5,6 +5,11 @@ import { runInNewContext } from "node:vm";
 import test from "node:test";
 import config from "../vite.config.js";
 import { csvCell, csvDocument } from "../js/csv.js";
+import {
+  productQuantityInCart,
+  reconcileCartStock,
+  stockLimit,
+} from "../js/cart-stock.js";
 import { refreshCatalogImages } from "../js/catalog-images.js";
 import {
   createMistPixels,
@@ -91,6 +96,76 @@ test("Film is deferred and lightbox is inert until opened", () => {
   assert.match(read("js/home.js"), /IntersectionObserver/);
   assert.match(read("product.html"), /data-lightbox[\s\S]*?\binert\b/);
   assert.match(read("js/product.js"), /lightbox\.inert = false/);
+});
+
+test("Cart stock is shared across product variants", () => {
+  const product = { id: "maison-signet", sku: "ORV-M1-R02", stock: 4 };
+  const cart = [
+    { ...product, size: "50", quantity: 3 },
+    { ...product, size: "52", quantity: 3 },
+  ];
+  assert.equal(stockLimit(product), 4);
+  assert.equal(productQuantityInCart(cart, product), 6);
+  const reconciled = reconcileCartStock(cart);
+  assert.deepEqual(
+    reconciled.map(({ size, quantity }) => ({ size, quantity })),
+    [
+      { size: "50", quantity: 3 },
+      { size: "52", quantity: 1 },
+    ],
+  );
+  assert.equal(productQuantityInCart(reconciled, product), 4);
+  assert.equal(
+    productQuantityInCart(
+      [...reconciled, { id: "other", sku: "ORV-OTHER", stock: 2, quantity: 2 }],
+      product,
+    ),
+    4,
+  );
+});
+
+test("Home uses the catalogue new-arrivals mode", () => {
+  const home = read("index.html");
+  assert.match(home, /href="\.\/shop\.html\?view=new"[\s\S]*?>Shop new arrivals</);
+  assert.equal(PRODUCTS.filter((product) => product.newArrival).length, 4);
+});
+
+test("Product gallery exposes one honest local product image", () => {
+  const productScript = read("js/product.js");
+  assert.equal([...productScript.matchAll(/data-gallery-image=/g)].length, 1);
+  assert.doesNotMatch(productScript, /product-gallery__secondary/);
+});
+
+test("Production metadata targets the GitHub Pages deployment", () => {
+  const home = read("index.html");
+  assert.doesNotMatch(home, /chatgpt\.site/);
+  assert.match(
+    home,
+    /property="og:url"\s+content="https:\/\/ghadaadell\.github\.io\/orvea-luxury-jewelry\/"/,
+  );
+  assert.match(home, /name="twitter:image"/);
+  assert.match(
+    home,
+    /rel="canonical"\s+href="https:\/\/ghadaadell\.github\.io\/orvea-luxury-jewelry\/"/,
+  );
+});
+
+test("Every Admin page uses the shared Ghada Adel administrator identity", () => {
+  const adminScript = read("js/admin.js");
+  assert.match(adminScript, /<span class="admin-avatar">GA<\/span>/);
+  assert.match(
+    adminScript,
+    /<strong>Ghada Adel<\/strong><p>Administrator<\/p>/,
+  );
+  assert.doesNotMatch(adminScript, /Leila Nassar|admin-avatar">LN/);
+  for (const route of routes.filter((path) => path.startsWith("admin/"))) {
+    const html = read(route);
+    assert.match(html, /<admin-topbar><\/admin-topbar>/);
+    const modulePath = html.match(/src="\/js\/(admin(?:-[^"]+)?\.js)"/)?.[1];
+    assert.ok(modulePath, `${route}: missing Admin module`);
+    if (modulePath !== "admin.js")
+      assert.match(read(`js/${modulePath}`), /"\/js\/admin\.js"/);
+  }
 });
 
 test("Primary storefront, editorial and admin text tokens meet AA contrast", () => {

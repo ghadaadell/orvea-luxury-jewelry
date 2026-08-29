@@ -16,7 +16,7 @@ class AdminSidebar extends HTMLElement {
 }
 class AdminTopbar extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = `<header class="admin-topbar"><button class="admin-menu-button" type="button" data-admin-menu aria-controls="admin-navigation" aria-expanded="false">Menu</button><label class="sr-only" for="admin-global-search">Search products</label><input class="admin-search" id="admin-global-search" type="search" placeholder="Search products"><div class="admin-user"><span class="admin-avatar">LN</span><div><strong>Leila Nassar</strong><p>Administrator</p></div></div></header>`;
+    this.innerHTML = `<header class="admin-topbar"><button class="admin-menu-button" type="button" data-admin-menu aria-controls="admin-navigation" aria-expanded="false">Menu</button><label class="sr-only" for="admin-global-search">Search products</label><input class="admin-search" id="admin-global-search" type="search" placeholder="Search products"><div class="admin-user"><span class="admin-avatar">GA</span><div><strong>Ghada Adel</strong><p>Administrator</p></div></div></header>`;
   }
 }
 if (!customElements.get("admin-sidebar"))

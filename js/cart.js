@@ -1,5 +1,6 @@
 import { sitePath } from "./paths.js";
 import { formatPrice, readState, showToast, writeState } from "/js/app.js";
+import { productQuantityInCart, stockLimit } from "./cart-stock.js";
 
 const shell = document.querySelector("[data-cart-shell]");
 function render() {
@@ -26,19 +27,29 @@ shell.addEventListener("click", (event) => {
   const index = Number(
     event.target.dataset.index ?? event.target.dataset.remove,
   );
-  if (event.target.matches("[data-remove]")) cart.splice(index, 1);
+  let changed = false;
+  if (event.target.matches("[data-remove]")) {
+    cart.splice(index, 1);
+    changed = true;
+  }
   if (event.target.dataset.quantity === "plus") {
-    if (cart[index].quantity >= cart[index].stock)
+    const item = cart[index];
+    const stock = stockLimit(item);
+    if (productQuantityInCart(cart, item) >= stock)
       showToast(
-        `All available ${cart[index].name} pieces are already in your bag.`,
+        `All ${stock} available ${item.name} ${stock === 1 ? "piece is" : "pieces are"} already in your bag.`,
       );
-    else cart[index].quantity += 1;
+    else {
+      item.quantity += 1;
+      changed = true;
+    }
   }
   if (event.target.dataset.quantity === "minus") {
     cart[index].quantity -= 1;
     if (cart[index].quantity <= 0) cart.splice(index, 1);
+    changed = true;
   }
-  if (event.target.matches("[data-remove],[data-quantity]")) {
+  if (changed) {
     writeState("cart", cart);
     render();
   }

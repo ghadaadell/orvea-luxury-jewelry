@@ -21,10 +21,6 @@ document.querySelector("[data-product-breadcrumb]").textContent = product.name;
 
 detail.innerHTML = `<div class="product-gallery">
   <button class="product-gallery__primary" type="button" aria-label="Open main image of ${product.name}" data-gallery-image="${product.image}"><img src="${product.image}" alt="${product.alt}" width="1200" height="1500"></button>
-  <div class="product-gallery__secondary">
-    <button class="product-gallery__detail product-gallery__detail--close" type="button" aria-label="Open close detail of ${product.name}" data-gallery-image="${product.image}"><img src="${product.image}" alt="Close detail of ${product.name}" width="1200" height="1500" loading="lazy"></button>
-    <button class="product-gallery__detail product-gallery__detail--setting" type="button" aria-label="Open setting detail of ${product.name}" data-gallery-image="${product.image}"><img src="${product.image}" alt="Setting detail of ${product.name}" width="1200" height="1500" loading="lazy"></button>
-  </div>
 </div>
 <div class="product-summary">
   <p class="eyebrow">${product.collection}</p><h1>${product.name}</h1><p class="product-price">${formatPrice(product.price)}</p>
